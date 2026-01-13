@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TODOアプリ</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TODOアプリ</h1>
+            <div class="controls">
+                <div class="filter-controls">
+                    <label>フィルター:</label>
+                    <button class="filter-btn active" data-filter="all">すべて</button>
+                    <button class="filter-btn" data-filter="active">未完了</button>
+                    <button class="filter-btn" data-filter="completed">完了</button>
+                </div>
+                <div class="sort-controls">
+                    <label>並び替え:</label>
+                    <select id="sortSelect">
+                        <option value="created">作成日順</option>
+                        <option value="priority">優先度順</option>
+                        <option value="dueDate">期限順</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="add-todo-section">
+                <h2>新しいタスクを追加</h2>
+                <form id="todoForm">
+                    <div class="form-group">
+                        <label for="todoTitle">タイトル *</label>
+                        <input type="text" id="todoTitle" required placeholder="タスクのタイトルを入力">
+                    </div>
+                    <div class="form-group">
+                        <label for="todoDescription">説明</label>
+                        <textarea id="todoDescription" rows="3" placeholder="タスクの説明を入力（任意）"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="todoPriority">優先度 *</label>
+                            <select id="todoPriority" required>
+                                <option value="low">低</option>
+                                <option value="medium" selected>中</option>
+                                <option value="high">高</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="todoDueDate">期限</label>
+                            <input type="date" id="todoDueDate">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">タスクを追加</button>
+                </form>
+            </section>
+
+            <section class="todo-list-section">
+                <h2>タスク一覧</h2>
+                <div id="todoList" class="todo-list">
+                    <!-- タスクがここに動的に追加されます -->
+                </div>
+                <div id="emptyState" class="empty-state">
+                    <p>タスクがありません。上のフォームから新しいタスクを追加してください。</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 編集モーダル -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>タスクを編集</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <form id="editForm">
+                <input type="hidden" id="editTodoId">
+                <div class="form-group">
+                    <label for="editTodoTitle">タイトル *</label>
+                    <input type="text" id="editTodoTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="editTodoDescription">説明</label>
+                    <textarea id="editTodoDescription" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editTodoPriority">優先度 *</label>
+                        <select id="editTodoPriority" required>
+                            <option value="low">低</option>
+                            <option value="medium">中</option>
+                            <option value="high">高</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editTodoDueDate">期限</label>
+                        <input type="date" id="editTodoDueDate">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" id="cancelEdit">キャンセル</button>
+                    <button type="submit" class="btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
